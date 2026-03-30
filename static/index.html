@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batch PDF Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Batch PDF Converter</h1>
+        <p class="subtitle">將檔案批次轉換為可搜尋的 PDF</p>
+
+        <div id="dropzone" class="dropzone">
+            <div class="dropzone-content">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <p>拖放檔案到這裡</p>
+                <p class="hint">或點擊選擇檔案</p>
+                <p class="formats">支援：.docx .pptx .xlsx .jpg .jpeg .png .svg</p>
+            </div>
+            <input type="file" id="fileInput" multiple
+                   accept=".docx,.pptx,.xlsx,.jpg,.jpeg,.png,.svg" hidden>
+        </div>
+
+        <div class="options-bar">
+            <label for="ocrLang">OCR 語言：</label>
+            <select id="ocrLang" multiple size="1">
+                <option value="eng" selected>English</option>
+            </select>
+            <div id="selectedLangs" class="selected-langs"></div>
+        </div>
+
+        <div id="fileList" class="file-list" hidden>
+            <div class="file-list-header">
+                <label><input type="checkbox" id="selectAll" checked> 全選</label>
+                <span id="fileCount"></span>
+            </div>
+            <div id="fileItems"></div>
+            <div class="actions">
+                <button id="btnDownloadSelected" class="btn btn-primary" disabled>下載選取</button>
+                <button id="btnDownloadAll" class="btn btn-secondary" disabled>全部下載 (.zip)</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

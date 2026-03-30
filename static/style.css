@@ -1,0 +1,280 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 640px;
+    width: 100%;
+}
+
+h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 24px;
+}
+
+/* Drop zone */
+.dropzone {
+    border: 2px dashed #c0c4cc;
+    border-radius: 12px;
+    padding: 48px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fff;
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+    border-color: #4a90d9;
+    background: #eef4fd;
+}
+
+.dropzone-content svg {
+    color: #999;
+    margin-bottom: 12px;
+}
+
+.dropzone-content p {
+    font-size: 1rem;
+    color: #555;
+}
+
+.dropzone-content .hint {
+    font-size: 0.85rem;
+    color: #999;
+    margin-top: 4px;
+}
+
+.dropzone-content .formats {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-top: 12px;
+}
+
+/* OCR language selector */
+.options-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #fff;
+    border-radius: 8px;
+    flex-wrap: wrap;
+}
+
+.options-bar label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.options-bar select {
+    padding: 4px 8px;
+    border: 1px solid #d0d0d0;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    min-width: 120px;
+}
+
+.selected-langs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.lang-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    background: #e8f0fe;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    color: #1a73e8;
+}
+
+.lang-tag button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #666;
+    padding: 0;
+    line-height: 1;
+}
+
+/* File list */
+.file-list {
+    margin-top: 20px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.file-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+}
+
+.file-list-header label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+#fileCount {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.file-item:last-child {
+    border-bottom: none;
+}
+
+.file-item input[type="checkbox"] {
+    flex-shrink: 0;
+}
+
+.file-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.file-name {
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-status {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 2px;
+}
+
+.file-status.error {
+    color: #e74c3c;
+}
+
+.file-status.done {
+    color: #27ae60;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: #eee;
+    border-radius: 2px;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: #4a90d9;
+    border-radius: 2px;
+    transition: width 0.3s;
+}
+
+.progress-bar-fill.done {
+    background: #27ae60;
+}
+
+.progress-bar-fill.error {
+    background: #e74c3c;
+}
+
+.file-download {
+    flex-shrink: 0;
+}
+
+.file-download a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    color: #4a90d9;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.file-download a:hover {
+    background: #eef4fd;
+}
+
+/* Buttons */
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #4a90d9;
+    color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #3a7bc8;
+}
+
+.btn-secondary {
+    background: #eee;
+    color: #555;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #ddd;
+}
