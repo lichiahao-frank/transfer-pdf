@@ -53,15 +53,25 @@ Then open: `http://localhost:8000`
 ## Requirements
 
 - Python 3.8+
-- Tesseract OCR (install with `brew install tesseract`)
+- Tesseract OCR
 - Dependencies in `requirements.txt`
 
 ## Installation
 
+See [INSTALLATION.md](INSTALLATION.md) for detailed setup instructions including:
+- Tesseract OCR installation (macOS, Windows, Linux)
+- Python virtual environment setup
+- Dependency installation
+- Troubleshooting guide
+
+Quick start (macOS):
 ```bash
-pip install -r requirements.txt
 brew install tesseract
+pip install -r requirements.txt
+./start.command
 ```
+
+Then open: **http://localhost:8000**
 
 ## Project Structure
 
@@ -86,6 +96,41 @@ transfer-pdf/
 └── requirements.txt      # Python dependencies
 ```
 
+## Documentation
+
+- [INSTALLATION.md](INSTALLATION.md) - Detailed setup and troubleshooting
+- [README.md](README.md) - This file
+
+## FAQ
+
+**Q: Can I run this on Windows?**
+A: Yes! Install Tesseract from https://github.com/UB-Mannheim/tesseract/wiki and follow the installation guide.
+
+**Q: What languages does OCR support?**
+A: 163+ languages including English, Chinese (Traditional/Simplified), Japanese, Korean, French, German, Spanish, and more.
+
+**Q: Can I use this offline?**
+A: Yes, once started, the app runs entirely offline. All processing happens on your computer.
+
+**Q: What's the maximum file size?**
+A: Default is 50MB per file, 30 files per batch. Adjustable in `app/config.py`.
+
+**Q: Can I edit the PDFs after conversion?**
+A: The PDFs are generated for viewing and searching. For editing, use a PDF editor.
+
+## Troubleshooting
+
+Common issues and solutions:
+- **"Tesseract not found"**: See [INSTALLATION.md - Troubleshooting](INSTALLATION.md#troubleshooting)
+- **"Port 8000 already in use"**: Kill the process or change the port
+- **"Cairo library not found"** (macOS): Run with `DYLD_LIBRARY_PATH=/opt/homebrew/lib`
+
+For more help, see [INSTALLATION.md](INSTALLATION.md)
+
 ## License
 
-MIT
+MIT License - See [LICENSE](LICENSE) file for details.
+
+---
+
+**Made with ❤️ by Frank Lichiao-Hao**

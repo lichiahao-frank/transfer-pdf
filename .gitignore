@@ -7,16 +7,29 @@ build/
 .eggs/
 venv/
 .venv/
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
 
 # IDE
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
+.sublime-*
 
 # OS
 .DS_Store
 Thumbs.db
+.env
+.env.local
 
 # Project
 fonts/*.otf
 fonts/*.ttf
 fonts/*.ttc
+temp/
+uploads/
+pdf-converter/
+*.pdf
